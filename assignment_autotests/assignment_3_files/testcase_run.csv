@@ -1,0 +1,5 @@
+testcase_name,run_using
+testcase_1,python3 capital.py ocean.txt
+testcase_2,python3 capital.py YIPEE.txt
+testcase_3,python3 capital.py torture.txt
+testcase_4,python3 capital.py goodnight.txt

@@ -1,0 +1,4 @@
+Student submits a file named capital.py, that reads a file and outputs to lowercase.txt,
+all the lowercase letters, and outputs all the capital letters to uppercase.txt (whitespaces and
+special characters are removed).
+eg. commandline 'python capital.py poem.txt'

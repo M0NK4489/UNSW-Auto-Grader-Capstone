@@ -1,0 +1,13 @@
+__pycache__/
+.DS_Store
+database/submissions
+database/database_data
+backend/app/submissions
+backend/app/assignments
+node_modules
+assignment_autotests/temporary_submission_output
+assignment_autotests/assignments
+assignment_autotests/submissions
+backend/app/automarking/temporary_submission_output
+backend/app/automarking/assignments
+backend/app/automarking/submissions

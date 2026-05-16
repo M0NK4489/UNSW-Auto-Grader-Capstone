@@ -1,0 +1,31 @@
+/* Shared Button Styles for both Edit and Remove buttons */
+button.shared-course-btn {
+  color: white;
+  text-transform: none;
+  border-radius: 50px;
+  height: 40px; /* Ensure same height */
+  padding: 6px 16px; /* Ensure same padding */
+  margin-right: 8px; /* Space between buttons */
+  min-width: 90px; /* Ensure both buttons have the same width */
+  display: inline-flex; /* Ensure buttons stay inline and respect flexbox */
+  justify-content: center; /* Center text inside button */
+  align-items: center; /* Vertically align text inside button */
+}
+
+/* Specific styles for the Remove button */
+button.edit-course-remove-btn {
+  background-color: #ee7979;
+}
+
+button.edit-course-remove-btn:hover {
+  background-color: #d46767;
+}
+
+/* Specific styles for the Edit button */
+button.edit-course-edit-btn {
+  background-color: #fdd503;
+}
+
+button.edit-course-edit-btn:hover {
+  background-color: #e6c402;
+}

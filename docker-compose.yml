@@ -1,0 +1,57 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend/app:/app
+      - submission_uploads:/submissions
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      - DOCKER_HOST=unix:///var/run/docker.sock
+    privileged: true
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./frontend:/app  # Mounts the local frontend directory to the container
+      - node_modules:/app/node_modules  # Use named volume for node_modules
+    environment:
+      - REACT_APP_API_URL=http://backend:8000
+      - CHOKIDAR_USEPOLLING=true
+      - WATCHPACK_POLLING=true 
+    depends_on:
+      - backend
+
+  db:
+    image: postgres
+    restart: always
+    container_name: db
+    environment:
+      POSTGRES_USER: test
+      POSTGRES_PASSWORD: test
+      POSTGRES_DB: test
+      TZ: Australia/Sydney
+    ports:
+      - "5432:5432"
+    volumes:
+        - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
+        - ./database/database_data:/var/lib/postgresql/data 
+
+  adminer:
+    image: adminer
+    hostname: adminer
+    container_name: adminer
+    restart: always
+    ports:
+        - 8080:8080
+
+volumes:
+  submission_uploads:
+  node_modules:

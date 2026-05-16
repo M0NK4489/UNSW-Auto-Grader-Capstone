@@ -1,0 +1,4 @@
+testcase_name,run_using
+testcase_1,python3 addition.py 2 3
+testcase_2,python3 addition.py 5 6
+testcase_3,python3 addition.py 3 14
